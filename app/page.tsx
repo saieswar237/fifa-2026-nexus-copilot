@@ -69,6 +69,7 @@ export default function Dashboard() {
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
   }, []);
 
@@ -1283,6 +1284,7 @@ export default function Dashboard() {
               <button 
                 onClick={() => setSelectedVideoIncident(null)}
                 className="p-2 text-white/50 hover:text-white bg-white/5 hover:bg-white/10 rounded transition-colors"
+                type="button"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1325,7 +1327,7 @@ export default function Dashboard() {
               
               {/* Controls Overlay */}
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                <button className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all" suppressHydrationWarning>
+                <button className="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all" suppressHydrationWarning type="button">
                   <Play className="w-5 h-5 ml-1" />
                 </button>
               </div>
@@ -1357,6 +1359,7 @@ export default function Dashboard() {
               </div>
               <div className="mt-5 pt-4 border-t border-white/10 flex justify-end gap-3">
                 <button 
+                  type="button"
                   onClick={(e) => {
                     e.preventDefault();
                     handleQuickAction(`Analyze camera feed for ${selectedVideoIncident.videoLocation} and suggest immediate routing actions.`);
@@ -1368,6 +1371,7 @@ export default function Dashboard() {
                   Analyze with AI
                 </button>
                 <button 
+                  type="button"
                   onClick={(e) => {
                     e.preventDefault();
                     setSelectedVideoIncident(null);
